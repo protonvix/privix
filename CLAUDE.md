@@ -32,6 +32,10 @@ The short version:
 ## Working rules
 
 - Branch: `claude/gohighlevel-expert-website-xivd3h`. Never force-push.
+- **Never name the supplier.** GoHighLevel / HighLevel / GHL must not appear on
+  any page of this site. Competitors use the same platform, so the tools are
+  recommended on the call instead. Not naming a supplier is fine; claiming
+  Promise built the software is not.
 - No fake reviews, testimonials, client logos or case-study numbers, ever.
 - Bump the `?v=` on changed scripts and stylesheets so returning visitors get
   the new file.
