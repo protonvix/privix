@@ -1,0 +1,14 @@
+# Source and working files must never be served from the site.
+# Cloudflare Pages publishes this repository's root, so anything sitting
+# here is public unless it is shut off. First match wins, so these lead.
+/tools/*             /404.html 404
+/CLAUDE.md           /404.html 404
+/AGENTS.md           /404.html 404
+/SECURITY-POLICY.md  /404.html 404
+/README.md           /404.html 404
+/LICENSE             /404.html 404
+/.gitignore          /404.html 404
+/.claude/*           /404.html 404
+/.github/*           /404.html 404
+/package.json        /404.html 404
+/package-lock.json   /404.html 404
