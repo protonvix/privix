@@ -1,6 +1,18 @@
 # Source and working files must never be served from the site.
-# Cloudflare Pages publishes this repository's root, so anything sitting
-# here is public unless it is shut off. First match wins, so these lead.
+#
+# These rules are a second line only. They CANNOT hide a file that is in the
+# deployment: Cloudflare Pages matches a static asset before it reads this
+# file, so a rule answers only for a path that is not there. Every rule below
+# was already here on 5 December 2026 and every file it names was being served
+# with 200. The proof is two requests to this same blocked directory:
+# /tools/build.py does not exist and got the 404 page, /tools/make-pages.py
+# does exist and got the file. The rules were firing correctly the whole time
+# and could never have helped.
+#
+# What actually keeps a file private is tools/publish.mjs, which builds dist/
+# from an allowlist so the file is never deployed at all. These stay as cover
+# for the day someone points Pages back at the repository root, which is the
+# mistake that caused this. First match wins, so they lead.
 /tools/*             /404.html 404
 /CLAUDE.md           /404.html 404
 /AGENTS.md           /404.html 404

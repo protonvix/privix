@@ -32,6 +32,29 @@ The short version:
 ## Working rules
 
 - Branch: `claude/gohighlevel-expert-website-xivd3h`. Never force-push.
+- **The website is `dist/`, not the repository.** `tools/publish.mjs` assembles
+  it from an allowlist, so a new file is private until it is named there. Add
+  anything meant to be public to `DIRS`, `EXTS` or `FILES` in that script -
+  putting it in the repo is not enough, and that is deliberate.
+  This repo spent its whole life publishing its own root. On 5 December 2026
+  `design.vixassist.com` was serving `CLAUDE.md` (which names the supplier
+  twice), `SECURITY-POLICY.md`, `README.md`, `LICENSE`, `.gitignore` and 91KB
+  of builder Python, all 200, all at guessable addresses.
+  `_redirects` already carried a denylist naming every one of them and it did
+  nothing, because **Cloudflare Pages matches a static asset before it reads
+  `_redirects`**: a rule can only answer for a path that is not in the
+  deployment. Two requests to the same blocked directory prove it -
+  `/tools/build.py` does not exist and returned the 404 page,
+  `/tools/make-pages.py` does exist and returned the file. The rule was firing
+  correctly the whole time and could never have helped. A file is not hidden
+  by a rule; it is hidden by not being published. `tools/test/private.cjs`
+  measures `dist/` itself, never the rule that is supposed to protect it, and
+  it checks shapes (any `.md`, any script, any dotfile) as well as the nine
+  names that were actually leaking, so tomorrow's internal note is caught
+  without being listed.
+- `functions/` stays at the repository root and is never copied into `dist/`.
+  Pages compiles it from the root; a copy inside `dist/` would be served as
+  plain JavaScript and publish the middleware source.
 - **Never name the supplier.** GoHighLevel / HighLevel / GHL must not appear on
   any page of this site. Competitors use the same platform, so the tools are
   recommended on the call instead. Not naming a supplier is fine; claiming
